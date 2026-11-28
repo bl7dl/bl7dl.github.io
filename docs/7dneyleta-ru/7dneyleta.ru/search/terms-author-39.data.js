@@ -1,2 +1,2 @@
 self.__archiveSearchData = self.__archiveSearchData || Object.create(null);
-self.__archiveSearchData["terms-author-39.json"] = {"erandalex":[5563,5565],"krin":[6874],"zemr":[3327,3332,3339],"волчица":[5377,5443,6963],"майкл":[1617,1619,1620,2049,2051,2053,2479,2481,3719]};
+self.__archiveSearchData["terms-author-39.json"] = {"erandalex":[5815,5817],"krin":[7128],"zemr":[3489,3494,3501],"волчица":[5629,5695,7229],"майкл":[1691,1693,1694,2133,2135,2137,2589,2591,3898]};

@@ -1360,7 +1360,8 @@ def is_report_safe_text(value: str) -> bool:
 
 def write_text(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding="utf-8", newline="\n")
+    with path.open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write(text)
 
 
 def write_json(path: Path, data: object, *, pretty: bool = False) -> None:
