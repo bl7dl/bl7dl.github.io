@@ -16,7 +16,7 @@ import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Callable, Iterable
@@ -28,6 +28,7 @@ from urllib.request import Request, urlopen
 WAYBACK_CDX_URL = "https://web.archive.org/cdx/search/cdx"
 WAYBACK_PLAYBACK_PREFIX = "https://web.archive.org/web"
 USER_AGENT = "7dl-wayback-merge/1.0 (+local archive recovery tool)"
+FORUM_TZ = timezone(timedelta(hours=3))
 
 VOID_ELEMENTS = frozenset(
     {
@@ -1323,7 +1324,104 @@ def update_post_fragment(
         return h3_html
 
     frag = re.sub(r"<h3>\s*<span>.*?</span>\s*</h3>", replace_h3, frag, count=1, flags=re.S)
+    if post.wayback_ts and len(post.wayback_ts) >= 14 and post.wayback_ts[:14].isdigit():
+        frag = normalize_relative_dates(frag, wayback_ts_to_forum_date(post.wayback_ts))
     return frag
+
+
+def wayback_ts_to_forum_date(wayback_ts: str) -> date:
+    """Parse a 14-digit Wayback timestamp (UTC) into a forum-timezone (UTC+3) date."""
+    return (
+        datetime.strptime(wayback_ts[:14], "%Y%m%d%H%M%S")
+        .replace(tzinfo=timezone.utc)
+        .astimezone(FORUM_TZ)
+        .date()
+    )
+
+
+def extract_wayback_timestamp(raw_html: str) -> str | None:
+    """Extract a 14-digit Wayback capture timestamp from raw snapshot HTML, if present."""
+    match = re.search(r'__wm\.wombat\([^)]*"(\d{14})"', raw_html)
+    if match:
+        return match.group(1)
+    match = re.search(r"web\.archive\.org/web/(\d{14})", raw_html)
+    return match.group(1) if match else None
+
+
+def normalize_relative_dates(
+    html_text: str,
+    anchor_date: date,
+    *,
+    allow_userlist_td: bool = False,
+) -> str:
+    """Replace PunBB UI relative dates ('Сегодня' / 'Вчера') with YYYY-MM-DD strings."""
+    today_str = anchor_date.strftime("%Y-%m-%d")
+    yesterday_str = (anchor_date - timedelta(days=1)).strftime("%Y-%m-%d")
+
+    def resolve_word(word: str) -> str:
+        return today_str if word == "Сегодня" else yesterday_str
+
+    def sub_word(pattern: str, text: str, *, flags: int = 0) -> str:
+        return re.sub(
+            pattern,
+            lambda m: f"{m.group(1)}{resolve_word(m.group(2))}{m.group(3)}",
+            text,
+            flags=flags,
+        )
+
+    out = html_text
+    # 1. Post author sidebar last visit: <li class="pa-last-visit">Последний визит:<br/>Сегодня 12:34:56</li>
+    out = sub_word(
+        r"(<li\b[^>]*\bpa-last-visit\b[^>]*>Последний визит:<br/?>)(Сегодня|Вчера)(\s+\d{2}:\d{2}:\d{2}</li>)",
+        out,
+    )
+    # 2. Post author sidebar registration date: <li class="pa-reg">Зарегистрирован: Сегодня</li>
+    out = sub_word(
+        r"(<li\b[^>]*\bpa-reg\b[^>]*>Зарегистрирован:\s*)(Сегодня|Вчера)(</li>)",
+        out,
+    )
+    # 3. Post header permalink: <a class="permalink" ...>Сегодня 12:34:56</a>
+    out = sub_word(
+        r"(<a\b[^>]*\bclass=(?:\"[^\"]*\bpermalink\b[^\"]*\"|'[^']*\bpermalink\b[^']*')[^>]*>)(Сегодня|Вчера)(\s+\d{2}:\d{2}:\d{2}</a>)",
+        out,
+    )
+    # 4. Official post lastedit footer (never plain <p> inside <blockquote>)
+    out = sub_word(
+        r'(<p class="lastedit">Отредактировано [^<]*\()(Сегодня|Вчера)(\s+\d{2}:\d{2}:\d{2}\)</p>)',
+        out,
+    )
+    # 5. Profile summary fields (last visit, last post, registered)
+    out = sub_word(
+        r"(<span>(?:Последний визит|Последнее сообщение|Зарегистрирован):</span>\s*<strong>)(Сегодня|Вчера)((?:\s+\d{2}:\d{2}:\d{2})?</strong>)",
+        out,
+    )
+    # 6. Forum topic table last-post link: <td class="tcr"><a ...>Сегодня 12:34:56</a>
+    out = sub_word(
+        r'(<td class="tcr"><a\b[^>]*>)(Сегодня|Вчера)(\s+\d{2}:\d{2}:\d{2}</a>)',
+        out,
+    )
+    # 7. Forum index last-post span: <td class="tcr"><a ...>...</a><br/><span>Сегодня 12:34:56 - Author
+    out = sub_word(
+        r'(<td class="tcr"><a\b[^>]*>[^<]*</a><br/?><span>)(Сегодня|Вчера)(\s+\d{2}:\d{2}:\d{2} - )',
+        out,
+    )
+    # 8. search.php post result headers: <h3><span>...<a href="viewtopic.php@...#pN">Сегодня 12:34:56</a></span></h3>
+    out = re.sub(
+        r"<h3><span>.*?</span></h3>",
+        lambda hm: sub_word(
+            r'(<a\b[^>]*href="viewtopic\.php@[^"]*#p\d+"[^>]*>)(Сегодня|Вчера)(\s+\d{2}:\d{2}:\d{2}</a>)',
+            hm.group(0),
+        ),
+        out,
+        flags=re.S,
+    )
+    # 9. userlist.php last-visit column: <td class="tc3">Сегодня</td>
+    if allow_userlist_td:
+        out = sub_word(
+            r'(<td class="tc3">)(Сегодня|Вчера)(</td>)',
+            out,
+        )
+    return out
 
 
 def parse_post_date_key(post: ExtractedPost) -> str | None:
@@ -2558,6 +2656,14 @@ def sanitize_support_page(
 
     if raw_name.startswith("viewforum.php"):
         cleaned = refresh_viewforum_from_archive(cleaned, archive_root=archive_root)
+
+    wb_ts = extract_wayback_timestamp(raw_html)
+    if wb_ts is not None:
+        cleaned = normalize_relative_dates(
+            cleaned,
+            wayback_ts_to_forum_date(wb_ts),
+            allow_userlist_td=raw_name.startswith("userlist.php"),
+        )
 
     if not cleaned.lstrip().lower().startswith("<!doctype"):
         cleaned = "<!DOCTYPE html>\n" + cleaned

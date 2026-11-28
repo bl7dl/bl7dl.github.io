@@ -6,6 +6,7 @@ import json
 import sys
 import tempfile
 import unittest
+from datetime import date
 from pathlib import Path
 from unittest import mock
 
@@ -555,6 +556,71 @@ class WaybackMergeSecondaryTests(unittest.TestCase):
             self.assertTrue(
                 (archive_root / "userlist.php@show_group=-1&sort_by=last_visit&sort_dir=DESC&username=-&p=9.html").is_file()
             )
+
+    def test_normalize_relative_dates_replaces_ui_only_and_preserves_quotes(self) -> None:
+        # 2019-07-17 22:30:00 UTC -> 2019-07-18 01:30:00 UTC+3 => anchor date 2019-07-18
+        anchor = wm.wayback_ts_to_forum_date("20190717223000")
+        self.assertEqual(anchor, date(2019, 7, 18))
+
+        sample = (
+            '<table><tbody>'
+            '<tr><td class="tc3">2018-01-01</td><td class="tc3">Вчера</td></tr>'
+            '<tr><td class="tcr"><a href="viewtopic.php@id=1.html#p2">Тема</a><br/><span>Сегодня 00:10:00 - Автор</span></td></tr>'
+            '<tr><td class="tcr"><a href="viewtopic.php@id=1.html#p2">Вчера 23:50:00</a> <span class="byuser"> Автор</span></td></tr>'
+            '</tbody></table>'
+            '<ul><li><span>Последний визит:</span> <strong>Вчера 19:00:00</strong></li>'
+            '<li><span>Последнее сообщение:</span> <strong>Сегодня 01:05:00</strong></li></ul>'
+            '<div class="post" id="p1">'
+            '<h3><span>Форум » <a href="viewtopic.php@id=1.html#p1">Вчера 12:00:00</a></span></h3>'
+            '<div class="post-author"><ul>'
+            '<li class="pa-reg">Зарегистрирован: Сегодня</li>'
+            '<li class="pa-last-visit">Последний визит:<br/>Вчера 18:45:00</li>'
+            '</ul></div>'
+            '<div class="post-content" id="p1-content">'
+            '<div class="quote-box"><cite>User написал(а):</cite><blockquote>'
+            '<p>Цитата про Сегодня и Вчера 12:00:00</p>'
+            '<p>Отредактировано User (Сегодня 12:00:00)</p>'
+            '</blockquote></div>'
+            '<p>Обычный текст: Сегодня 15:00:00 и Вчера.</p>'
+            '<p class="lastedit">Отредактировано Author (Сегодня 01:10:00)</p>'
+            '</div>'
+            '<h3><span><a class="sharelink" href="#p1">Поделиться</a><strong>1</strong>'
+            '<a class="permalink" href="#p1" rel="nofollow">Вчера 21:00:00</a></span></h3>'
+            '</div>'
+        )
+        normalized = wm.normalize_relative_dates(sample, anchor, allow_userlist_td=True)
+        self.assertIn('<td class="tc3">2019-07-17</td>', normalized)
+        self.assertIn("<span>2019-07-18 00:10:00 - Автор</span>", normalized)
+        self.assertIn('<a href="viewtopic.php@id=1.html#p2">2019-07-17 23:50:00</a>', normalized)
+        self.assertIn("<li><span>Последний визит:</span> <strong>2019-07-17 19:00:00</strong></li>", normalized)
+        self.assertIn("<li><span>Последнее сообщение:</span> <strong>2019-07-18 01:05:00</strong></li>", normalized)
+        self.assertIn('<a href="viewtopic.php@id=1.html#p1">2019-07-17 12:00:00</a>', normalized)
+        self.assertIn('<li class="pa-reg">Зарегистрирован: 2019-07-18</li>', normalized)
+        self.assertIn('<li class="pa-last-visit">Последний визит:<br/>2019-07-17 18:45:00</li>', normalized)
+        self.assertIn('<p class="lastedit">Отредактировано Author (2019-07-18 01:10:00)</p>', normalized)
+        self.assertIn('<a class="permalink" href="#p1" rel="nofollow">2019-07-17 21:00:00</a>', normalized)
+        # Quoted content and post prose must remain untouched.
+        self.assertIn("<p>Цитата про Сегодня и Вчера 12:00:00</p>", normalized)
+        self.assertIn("<p>Отредактировано User (Сегодня 12:00:00)</p>", normalized)
+        self.assertIn("<p>Обычный текст: Сегодня 15:00:00 и Вчера.</p>", normalized)
+        # Plain topic post fragment with post.wayback_ts should also normalize dates.
+        p_obj = wm.ExtractedPost(
+            post_id=99,
+            id_attr="p99",
+            classes=["post"],
+            data_posted=None,
+            post_num=1,
+            date_text="Вчера 21:00:00",
+            author="Author",
+            content_text="text",
+            content_len=4,
+            raw_html=make_post_html(99, date_text="Вчера 21:00:00"),
+            wayback_ts="20190717223000",
+            is_local=False,
+        )
+        frag = wm.update_post_fragment(p_obj, classes=["post"], display_num=1, mark_recovered=True)
+        self.assertIn(">2019-07-17 21:00:00</a>", frag)
+        self.assertNotIn("Вчера 21:00:00", frag)
 
 
 if __name__ == "__main__":
