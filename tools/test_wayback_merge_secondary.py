@@ -506,7 +506,12 @@ class WaybackMergeSecondaryTests(unittest.TestCase):
                 '<html><head><title>Проект</title></head><body>'
                 '<div id="pun"><div id="pun-viewforum"><div id="html-header"><img src="https://i.ibb.co/x/noir.png"/></div>'
                 '<div id="pun-navlinks"><ul class="container"></ul></div>'
-                '<div id="pun-announcement">Ad</div><div id="qpsContainer"><a href="https://qps.ru/">x</a></div>'
+                '<div id="pun-announcement">Ad</div>'
+                '<div id="pun-break1" class="divider"><hr/></div>'
+                '<div class="section" style="border:0 !important; max-width:100%; text-align:center">'
+                '<style type="text/css">#qpsContainer{text-align:center}</style>'
+                '<div id="qpsContainer"><a href="https://qps.ru/">x</a></div></div>'
+                '<div id="pun-about"><p>создать бесплатный форум</p></div>'
                 '<div id="pun-main"><table><tbody><tr>'
                 '<td class="tcl"><div class="intd"><div class="icon"><!-- --></div></div>'
                 '<div class="tclcon"><span class="acchide">1</span> <a href="https://web.archive.org/web/2019/http://7dneyleta.ru/viewtopic.php?id=99">Тема 99</a> <span class="byuser"> 7dl-kun</span></div></td>'
@@ -528,6 +533,25 @@ class WaybackMergeSecondaryTests(unittest.TestCase):
             self.assertIn('href="viewtopic.php@id=99.html#p500"', vf13)
             self.assertNotIn("pun-announcement", vf13)
             self.assertNotIn("qpsContainer", vf13)
+            self.assertNotIn("pun-about", vf13)
+            self.assertNotIn("pun-break1", vf13)
+            self.assertNotIn("<style", vf13)
+            self.assertIn("../forumfiles.ru/files/0016/da/f1/41051.jpg", vf13)
+
+            shell_clean = wm.build_normalized_shell(
+                '<html><head><title>T</title></head><body><div id="pun">'
+                '<div id="html-header"><img src="https://i.ibb.co/FKNZF8B/noir.png"/></div>'
+                '<div id="pun-navlinks"><ul class="container"></ul></div>'
+                '<div id="pun-announcement">PSA</div>'
+                '<div id="pun-break1"><hr/></div>'
+                '<div class="section" style="border:0 !important;"><style>#qpsContainer{}</style><div id="qpsContainer">qps</div></div>'
+                '<div id="pun-about">about</div>'
+                '<div id="pun-main"><div class="topic"></div></div></div></body></html>',
+                domain="7dneyleta.ru",
+            )
+            self.assertIn("../forumfiles.ru/files/0016/da/f1/41051.jpg", shell_clean)
+            for gone in ("noir.png", "pun-announcement", "pun-break1", "qpsContainer", "pun-about", "<style"):
+                self.assertNotIn(gone, shell_clean)
             self.assertTrue(
                 (archive_root / "userlist.php@show_group=-1&sort_by=last_visit&sort_dir=DESC&username=-&p=9.html").is_file()
             )

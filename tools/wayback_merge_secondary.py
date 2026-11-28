@@ -656,6 +656,10 @@ class _FragmentSanitizer(HTMLParser):
             "pun-status",
             "pun-announcement",
             "pun-about",
+            "pun-break1",
+            "pun-break2",
+            "pun-break3",
+            "pun-break4",
             "qpsContainer",
             "navregister",
             "navlogin",
@@ -665,6 +669,8 @@ class _FragmentSanitizer(HTMLParser):
             return True
         classes = attr_map.get("class", "").split()
         if any(c.startswith(("wb-", "wm-")) for c in classes):
+            return True
+        if tag == "div" and "section" in classes and "border:0 !important" in attr_map.get("style", "").lower():
             return True
         if tag in {"link", "style"}:
             joined = f"{attr_map.get('href', '')} {attr_map.get('src', '')}"
@@ -1245,6 +1251,13 @@ def build_normalized_shell(raw_html: str, *, domain: str) -> str:
     cleaned = re.sub(
         r'(<div\b[^>]*\bid="pun-navlinks"[^>]*>.*?)<ul\b[^>]*class="[^"]*container[^"]*"[^>]*>.*?</ul>',
         r"\1" + NAV_TEMPLATE,
+        cleaned,
+        count=1,
+        flags=re.S | re.IGNORECASE,
+    )
+    cleaned = re.sub(
+        r'<div\b[^>]*\bid="html-header"[^>]*>\s*<img\b[^>]*>\s*(?:</img>)?\s*</div>',
+        '<div id="html-header">\n<img src="../forumfiles.ru/files/0016/da/f1/41051.jpg"/>\n</div>',
         cleaned,
         count=1,
         flags=re.S | re.IGNORECASE,
