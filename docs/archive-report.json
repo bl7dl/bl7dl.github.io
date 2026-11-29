@@ -1375,7 +1375,7 @@
     "search_index": {
       "enabled": true,
       "schema_version": 2,
-      "documents": 13172,
+      "documents": 13179,
       "fields": [
         "body",
         "topic",
