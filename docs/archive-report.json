@@ -1375,7 +1375,7 @@
     "search_index": {
       "enabled": true,
       "schema_version": 2,
-      "documents": 12801,
+      "documents": 13172,
       "fields": [
         "body",
         "topic",
@@ -1384,7 +1384,7 @@
       ],
       "default_field": "body",
       "term_buckets": 64,
-      "doc_shards": 13,
+      "doc_shards": 14,
       "date_index": "dates.json",
       "output_dir": "/Users/andrew/Documents/Antigravity/7dl-site/docs/7dneyleta-ru/7dneyleta.ru/search"
     },

@@ -1,2 +1,2 @@
 self.__archiveSearchData = self.__archiveSearchData || Object.create(null);
-self.__archiveSearchData["terms-topic-45.json"] = {"одиночка":[12766,12767,12768,12769,12770,12771]};
+self.__archiveSearchData["terms-topic-45.json"] = {"одиночка":[13137,13138,13139,13140,13141,13142]};
