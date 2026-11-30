@@ -89,6 +89,7 @@ SECONDARY_BLOCKED_SNIPPETS = (
     "connect.php",
     "export.php",
     "online.php",
+    "post.php",
 )
 
 FORBIDDEN_PATTERNS = (
@@ -553,6 +554,16 @@ def rewrite_internal_forum_url(url: str, *, domain: str) -> str:
         return "index.html" + (f"#{parsed.fragment}" if parsed.fragment else "")
 
     pairs = clean_query_pairs(parsed.query)
+    if base_name == "click.php" and parsed.query:
+        target = parsed.query.strip()
+        if target.lower().startswith(("http%3a", "https%3a", "%2f%2f")):
+            target = unquote(target)
+        if target.startswith("//"):
+            target = "http:" + target
+        if target.startswith(("http://", "https://")):
+            if parsed.fragment and "#" not in target:
+                target = f"{target}#{parsed.fragment}"
+            return rewrite_internal_forum_url(target, domain=domain)
     if base_name == "viewtopic.php":
         kv = dict(pairs)
         topic_id = kv.get("id", "")
@@ -670,6 +681,8 @@ class _FragmentSanitizer(HTMLParser):
             return True
         classes = attr_map.get("class", "").split()
         if any(c.startswith(("wb-", "wm-")) for c in classes):
+            return True
+        if tag == "div" and "postlink" in classes:
             return True
         if tag == "div" and "section" in classes and "border:0 !important" in attr_map.get("style", "").lower():
             return True

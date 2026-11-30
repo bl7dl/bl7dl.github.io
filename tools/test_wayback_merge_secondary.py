@@ -622,6 +622,24 @@ class WaybackMergeSecondaryTests(unittest.TestCase):
         self.assertIn(">2019-07-17 21:00:00</a>", frag)
         self.assertNotIn("Вчера 21:00:00", frag)
 
+    def test_unwrap_click_php_and_strip_postlink(self) -> None:
+        raw = (
+            '<div class="linkst"><div class="pagelink">1</div>'
+            '<div class="postlink"><a href="http://7dneyleta.ru/post.php?tid=93"><span>Ответить</span></a></div>'
+            '</div>'
+            '<div class="post" id="p1">'
+            '<a href="http://7dneyleta.ru/click.php?https://yadi.sk/d/abc">Файл</a> '
+            '<a href="http://7dneyleta.ru/click.php?http://7dneyleta.ru/viewtopic.php?id=18#p4312">Пост</a>'
+            '</div>'
+        )
+        cleaned = wm.strip_wayback_and_live_markup(raw, domain="7dneyleta.ru")
+        self.assertNotIn("postlink", cleaned)
+        self.assertNotIn("post.php", cleaned)
+        self.assertNotIn("click.php", cleaned)
+        self.assertIn('href="https://yadi.sk/d/abc"', cleaned)
+        self.assertIn('href="viewtopic.php@id=18.html#p4312"', cleaned)
+        self.assertNotIn("http://7dneyleta.ru", cleaned)
+
 
 if __name__ == "__main__":
     unittest.main()
