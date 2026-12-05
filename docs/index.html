@@ -1,106 +1,1088 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="makaba">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Архив форумов «7 дней лета»</title>
+  <title>7 Дней Лета — Архив форумов, вики, схемы и плеер</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('bl7dl-theme');
+        if (saved === 'night' || saved === 'makaba') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
-    :root {
+    :root,
+    html[data-theme="makaba"] {
       color-scheme: light;
+      --bg: #eeeeee;
+      --surface: #dddddd;
+      --surface-alt: #e4e4e4;
+      --surface-hover: #d5d5d5;
+      --border: #cccccc;
+      --border-strong: #b8b8b8;
+      --text: #333333;
+      --muted: #666666;
+      --accent: #ff6600;
+      --accent-hover: #e55b00;
+      --subject: #004a99;
+      --anon: #117743;
+      --quote: #789922;
+      --link: #ff6600;
+      --link-alt: #004a99;
+      --badge-bg: #eeeeee;
+      --modal-backdrop: rgba(24, 24, 24, 0.84);
+      --btn-text: #ffffff;
     }
+
+    html[data-theme="night"] {
+      color-scheme: dark;
+      --bg: #1d1f21;
+      --surface: #282a2e;
+      --surface-alt: #222428;
+      --surface-hover: #31343a;
+      --border: #373b41;
+      --border-strong: #4a5058;
+      --text: #c5c8c6;
+      --muted: #8a8f94;
+      --accent: #ff6600;
+      --accent-hover: #ff7b24;
+      --subject: #81a2be;
+      --anon: #b5bd68;
+      --quote: #87b848;
+      --link: #ff7b24;
+      --link-alt: #81a2be;
+      --badge-bg: #1d1f21;
+      --modal-backdrop: rgba(8, 9, 10, 0.9);
+      --btn-text: #ffffff;
+    }
+
     * {
       box-sizing: border-box;
     }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background:
-        radial-gradient(circle at top, rgba(255, 237, 214, 0.85), rgba(255, 237, 214, 0) 38%),
-        linear-gradient(180deg, #f3e4da 0%, #f7f1ea 44%, #fbf8f5 100%);
-      color: #4d382f;
-      font: 16px/1.6 Georgia, "Times New Roman", serif;
       margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 13px/1.38 "Trebuchet MS", Tahoma, Verdana, "Segoe UI", Arial, sans-serif;
       min-height: 100vh;
     }
-    main {
-      margin: 0 auto;
-      max-width: 920px;
-      padding: 48px 20px 72px;
-    }
-    .card {
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid rgba(150, 110, 87, 0.18);
-      box-shadow: 0 24px 60px rgba(82, 57, 46, 0.12);
-      padding: 32px;
-    }
-    h1 {
-      color: #7b2d26;
-      font-size: clamp(30px, 4vw, 42px);
-      line-height: 1.12;
-      margin: 0 0 16px;
-    }
-    p {
-      margin: 0 0 16px;
-    }
-    .grid {
-      display: grid;
-      gap: 16px;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      margin: 28px 0 20px;
-    }
-    .site-card {
-      background: #fffaf6;
-      border: 1px solid #ead8cd;
-      padding: 18px 18px 20px;
-    }
-    .site-card h2 {
-      color: #69342d;
-      font-size: 22px;
-      line-height: 1.2;
-      margin: 0 0 10px;
-    }
-    .site-card p {
-      color: #634f47;
-      font-size: 15px;
-      margin-bottom: 14px;
-    }
-    a.site-button {
-      background: #7b2d26;
-      color: #fff;
-      display: inline-block;
-      padding: 10px 16px;
+
+    a {
+      color: var(--link);
       text-decoration: none;
     }
-    a.site-button.alt {
-      background: #3f5e52;
+
+    a:hover {
+      text-decoration: underline;
     }
-    a.site-button:hover {
-      filter: brightness(1.06);
+
+    code,
+    .mono {
+      font-family: Consolas, "Courier New", monospace;
     }
-    .muted {
-      color: #775f55;
+
+    /* Top 2ch Board Bar */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 5px 12px;
+      font-size: 12px;
+    }
+
+    .topbar-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+    }
+
+    .topbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+    }
+
+    .board-nav {
+      color: var(--muted);
+    }
+
+    .board-nav a {
+      color: var(--link-alt);
+      font-weight: 700;
+    }
+
+    .board-nav a:hover {
+      color: var(--accent);
+    }
+
+    .search-nav {
+      color: var(--muted);
+    }
+
+    .search-nav a {
+      color: var(--text);
+    }
+
+    .search-nav a:hover {
+      color: var(--accent);
+    }
+
+    .theme-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--muted);
+    }
+
+    .theme-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 2px;
+      color: var(--link-alt);
+      cursor: pointer;
+      font: inherit;
+      padding: 1px 5px;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--accent);
+    }
+
+    .theme-btn.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--btn-text);
+      font-weight: 700;
+    }
+
+    /* Page Container */
+    .wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 10px 12px 24px;
+    }
+
+    /* Masthead */
+    .masthead {
+      text-align: center;
+      padding: 6px 0 10px;
+    }
+
+    .masthead-brand {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    .emblem {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+
+    .masthead h1 {
+      margin: 0;
+      color: var(--accent);
+      font-size: clamp(20px, 3vw, 26px);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+    }
+
+    .masthead-sub {
+      margin: 4px auto 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* OP-Post Grids */
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 8px 10px 9px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .post-card.is-full {
+      margin-bottom: 10px;
+    }
+
+    .post-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 3px 7px;
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--border-strong);
+      font-size: 12px;
+    }
+
+    .post-board {
+      color: var(--accent);
+      font-family: Consolas, "Courier New", monospace;
+      font-weight: 700;
+    }
+
+    .post-subject {
+      color: var(--subject);
+      font-weight: 700;
       font-size: 14px;
+    }
+
+    .post-author {
+      color: var(--anon);
+      font-weight: 700;
+    }
+
+    .post-date,
+    .post-no {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .post-no {
+      margin-left: auto;
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    .post-body {
+      flex: 1 1 auto;
+    }
+
+    .post-desc {
+      margin: 0;
+    }
+
+    .greentext {
+      color: var(--quote);
+      margin: 0;
+    }
+
+    .post-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 3px 9px;
+      border: 1px solid var(--accent);
+      border-radius: 2px;
+      background: var(--accent);
+      color: var(--btn-text);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      text-decoration: none;
+    }
+
+    .btn-sec {
+      background: var(--badge-bg);
+      border-color: var(--border-strong);
+      color: var(--link-alt);
+      font-weight: 700;
+    }
+
+    .btn-sec:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Wiki compact >> links */
+    .ref-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .ref-list li {
+      padding: 3px 6px;
+      margin-bottom: 4px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      font-size: 12px;
+    }
+
+    .ref-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .ref-arrow {
+      color: var(--accent);
+      font-family: Consolas, "Courier New", monospace;
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .ref-link {
+      color: var(--link-alt);
+      font-weight: 700;
+    }
+
+    .ref-link:hover {
+      color: var(--accent);
+    }
+
+    .ref-note {
+      color: var(--muted);
+    }
+
+    /* Schemes Section */
+    .schemes-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      margin-bottom: 6px;
+    }
+
+    .schemes-hint {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .filter-btn {
+      background: var(--badge-bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      color: var(--text);
+      cursor: pointer;
+      font: inherit;
+      font-size: 12px;
+      padding: 2px 8px;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .filter-btn.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--btn-text);
+      font-weight: 700;
+    }
+
+    .schemes-group {
+      margin-top: 7px;
+    }
+
+    .schemes-group.is-hidden {
+      display: none;
+    }
+
+    .schemes-group-title {
+      margin: 0 0 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--subject);
+      border-left: 3px solid var(--accent);
+      padding-left: 6px;
+    }
+
+    .schemes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 5px;
+    }
+
+    .file-row {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 4px 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .file-row:hover {
+      border-color: var(--border-strong);
+      background: var(--badge-bg);
+    }
+
+    .file-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .file-num {
+      display: inline-block;
+      min-width: 22px;
+      padding: 1px 3px;
+      text-align: center;
+      background: var(--badge-bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      color: var(--anon);
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .file-title {
+      color: var(--link-alt);
+      font-weight: 700;
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .file-title:hover {
+      color: var(--accent);
+    }
+
+    .file-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .file-size {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .preview-btn {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      color: var(--accent);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .preview-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .footer a {
+      color: var(--link-alt);
+    }
+
+    .footer a:hover {
+      color: var(--accent);
+    }
+
+    /* Lightbox Modal (on-demand image viewer) */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: var(--modal-backdrop);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal[hidden] {
+      display: none;
+    }
+
+    .modal-panel {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      max-width: 96vw;
+      max-height: 94vh;
+      width: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-head {
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      font-size: 12px;
+    }
+
+    .modal-title {
+      color: var(--subject);
+      font-weight: 700;
+    }
+
+    .modal-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .modal-btn {
+      background: var(--badge-bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      color: var(--text);
+      cursor: pointer;
+      font: inherit;
+      font-size: 12px;
+      padding: 2px 8px;
+      text-decoration: none;
+    }
+
+    .modal-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .modal-body {
+      overflow: auto;
+      padding: 8px;
+      text-align: center;
+      background: var(--bg);
+    }
+
+    .modal-img {
+      display: block;
+      margin: 0 auto;
+      max-width: 90vw;
+      max-height: 78vh;
+      height: auto;
+      width: auto;
+      cursor: zoom-in;
+    }
+
+    .modal-img.is-full {
+      max-width: none;
+      max-height: none;
+      cursor: zoom-out;
+    }
+
+    .modal-status {
+      padding: 16px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .posts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .topbar {
+        padding: 5px 10px;
+      }
+      .wrap {
+        padding: 8px 10px 20px;
+      }
+      .schemes-grid {
+        grid-template-columns: 1fr;
+      }
+      .post-no {
+        margin-left: 0;
+      }
     }
   </style>
 </head>
 <body>
-  <main>
-    <div class="card">
-      <h1>Архив форумов «7 дней лета»</h1>
-      <p>На этой странице собраны две read-only копии форумов.</p>
-      <div class="grid">
-        <section class="site-card">
-          <h2>bl7dl.2x2forum.ru</h2>
-          <p>Архив старого форума по модификации «7 дней лета».</p>
-          <p><a class="site-button" href="bl7dl-2x2forum-ru/bl7dl.2x2forum.ru/index.html">Открыть архив</a></p>
-        </section>
-        <section class="site-card">
-          <h2>7dneyleta.ru</h2>
-          <p>Архив нового форума по модификации «7 дней лета».</p>
-          <p><a class="site-button alt" href="7dneyleta-ru/7dneyleta.ru/index.html">Открыть архив</a></p>
-        </section>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <nav class="board-nav" aria-label="Разделы портала">
+          [
+          <a href="#forums">/2x2/</a> /
+          <a href="#forums">/7dn/</a> /
+          <a href="#wiki">/wiki/</a> /
+          <a href="#schemes">/sch/</a> /
+          <a href="#player">/mus/</a>
+          ]
+        </nav>
+        <div class="search-nav">
+          [ Поиск:
+          <a href="bl7dl-2x2forum-ru/bl7dl.2x2forum.ru/search/index.html">2x2</a> /
+          <a href="7dneyleta-ru/7dneyleta.ru/search/index.html">7dn</a>
+          ]
+        </div>
       </div>
-
+      <div class="theme-switch" role="group" aria-label="Выбор темы оформления">
+        <span>Тема:</span>
+        <button type="button" class="theme-btn is-active" data-set-theme="makaba">Makaba</button>
+        <button type="button" class="theme-btn" data-set-theme="night">Night</button>
+      </div>
     </div>
+  </header>
+
+  <main class="wrap">
+    <section class="masthead" aria-label="Заголовок портала">
+      <div class="masthead-brand">
+        <svg class="emblem" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="2" y="2" width="44" height="44" rx="4" fill="#ff6600"></rect>
+          <polygon points="27,7 13,26 23,26 19,41 35,21 25,21" fill="#ffffff"></polygon>
+        </svg>
+        <h1>7 ДНЕЙ ЛЕТА</h1>
+      </div>
+      <p class="masthead-sub">Архив по «7 дням лета» — старые форумы, пара статей, схемы и плеер. Только почитать.</p>
+    </section>
+
+    <section id="forums" class="posts-grid" aria-label="Архивы форумов">
+      <article class="post-card">
+        <div class="post-meta">
+          <span class="post-board">/2x2/</span>
+          <span class="post-subject">bl7dl.2x2forum.ru</span>
+          <span class="post-date">старый форум · 2014–2017</span>
+          <span class="post-no">№1</span>
+        </div>
+        <div class="post-body">
+          <p class="post-desc">Самый первый форум 7ДЛ.</p>
+        </div>
+        <div class="post-actions">
+          <a class="btn" href="bl7dl-2x2forum-ru/bl7dl.2x2forum.ru/index.html">Открыть</a>
+          <a class="btn btn-sec" href="bl7dl-2x2forum-ru/bl7dl.2x2forum.ru/search/index.html">Поиск</a>
+        </div>
+      </article>
+
+      <article class="post-card">
+        <div class="post-meta">
+          <span class="post-board">/7dn/</span>
+          <span class="post-subject">7dneyleta.ru</span>
+          <span class="post-date">новый форум · 2015–2019</span>
+          <span class="post-no">№2</span>
+        </div>
+        <div class="post-body">
+          <p class="post-desc">Второй форум, куда все переехали позже.</p>
+        </div>
+        <div class="post-actions">
+          <a class="btn" href="7dneyleta-ru/7dneyleta.ru/index.html">Открыть</a>
+          <a class="btn btn-sec" href="7dneyleta-ru/7dneyleta.ru/search/index.html">Поиск</a>
+          <a class="btn btn-sec" href="7dneyleta-ru/7daysofsummer.ru/index.html">Треклист</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="posts-grid" aria-label="Вики и музыкальный плеер">
+      <article id="wiki" class="post-card">
+        <div class="post-meta">
+          <span class="post-board">/wiki/</span>
+          <span class="post-subject">Вики</span>
+          <span class="post-date">пока 2 статьи</span>
+          <span class="post-no">№3</span>
+        </div>
+        <div class="post-body">
+          <ul class="ref-list">
+            <li>
+              <span class="ref-arrow">&gt;&gt;</span>
+              <a class="ref-link" href="wiki/mi_dj_epilogues.html">Эпилоги Мику DJ</a>
+            </li>
+            <li>
+              <span class="ref-arrow">&gt;&gt;</span>
+              <a class="ref-link" href="wiki/porridge.html">Порридж / первовещество</a>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <article id="player" class="post-card">
+        <div class="post-meta">
+          <span class="post-board">/mus/</span>
+          <span class="post-subject">Плеер</span>
+          <span class="post-date">соседний репо · 292 трека</span>
+          <span class="post-no">№4</span>
+        </div>
+        <div class="post-body">
+          <p class="post-desc">Тот самый плеер из мода, только прямо в браузере.</p>
+        </div>
+        <div class="post-actions">
+          <a class="btn" href="https://bl7dl.github.io/player/" target="_blank" rel="noopener">Включить плеер ↗</a>
+        </div>
+      </article>
+    </section>
+
+    <section id="schemes" class="post-card is-full" aria-label="Схемы прохождения">
+      <div class="post-meta">
+        <span class="post-board">/sch/</span>
+        <span class="post-subject">Схемы прохождения</span>
+        <span class="post-date">14 картинок</span>
+        <span class="post-no">№5</span>
+      </div>
+      <div class="post-body">
+        <div class="schemes-controls">
+          <div class="filter-tabs" role="group" aria-label="Фильтр схем">
+            <button type="button" class="filter-btn is-active" data-filter="all">Все (14)</button>
+            <button type="button" class="filter-btn" data-filter="common">Общий (3)</button>
+            <button type="button" class="filter-btn" data-filter="routes">Руты (11)</button>
+          </div>
+          <span class="schemes-hint">Клик по названию откроет оригинал, [просмотр] — прямо тут.</span>
+        </div>
+
+        <div id="schemes-common" class="schemes-group" data-group="common">
+          <h3 class="schemes-group-title">Общий рут (дни 1–3)</h3>
+          <div class="schemes-grid">
+            <div class="file-row">
+              <div class="file-left">
+                <span class="file-num">01</span>
+                <a class="file-title" href="schemes/01-common-route-day-1.png" target="_blank" rel="noopener" title="01-common-route-day-1.png (1.13 МБ, PNG)">Общий рут — День 1</a>
+              </div>
+              <div class="file-right">
+                <span class="file-size mono">1.13 МБ</span>
+                <button type="button" class="preview-btn" data-src="schemes/01-common-route-day-1.png" data-title="01. Общий рут — День 1">[просмотр]</button>
+              </div>
+            </div>
+
+            <div class="file-row">
+              <div class="file-left">
+                <span class="file-num">02</span>
+                <a class="file-title" href="schemes/02-common-route-day-2.png" target="_blank" rel="noopener" title="02-common-route-day-2.png (3.62 МБ, PNG)">Общий рут — День 2</a>
+              </div>
+              <div class="file-right">
+                <span class="file-size mono">3.62 МБ</span>
+                <button type="button" class="preview-btn" data-src="schemes/02-common-route-day-2.png" data-title="02. Общий рут — День 2">[просмотр]</button>
+              </div>
+            </div>
+
+            <div class="file-row">
+              <div class="file-left">
+                <span class="file-num">03</span>
+                <a class="file-title" href="schemes/03-common-route-day-3.png" target="_blank" rel="noopener" title="03-common-route-day-3.png (4.56 МБ, PNG)">Общий рут — День 3</a>
+              </div>
+              <div class="file-right">
+                <span class="file-size mono">4.56 МБ</span>
+                <button type="button" class="preview-btn" data-src="schemes/03-common-route-day-3.png" data-title="03. Общий рут — День 3">[просмотр]</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="schemes-routes" class="schemes-group" data-group="routes">
+          <h3 class="schemes-group-title">Руты и подруты</h3>
+          <div class="schemes-grid">
+            <div class="file-row">
+              <div class="file-left">
+                <span class="file-num">04</span>
+                <a class="file-title" href="schemes/04-loner.jpg" target="_blank" rel="noopener" title="04-loner.jpg (1.55 МБ, JPG)">Одиночка</a>
+              </div>
+              <div class="file-right">
+                <span class="file-size mono">1.55 МБ</span>
+                <button type="button" class="preview-btn" data-src="schemes/04-loner.jpg" data-title="04. Одиночка">[просмотр]</button>
+              </div>
+            </div>
+
+            <div class="file-row">
+              <div class="file-left">
+                <span class="file-num">05</span>
+                <a class="file-title" href="schemes/05-alisa-dj.jpg" target="_blank" rel="noopener" title="05-alisa-dj.jpg (689 КБ, JPG)">Алиса DJ</a>
+              </div>
+              <div class="file-right">
+                <span class="file-size mono">689 КБ</span>
+                <button type="button" class="preview-btn" data-src="schemes/05-alisa-dj.jpg" data-title="05. Алиса DJ">[просмотр]</button>
+              </div>
+            </div>
+
+            <div class="file-row">
+              <div class="file-left">
+                <span class="file-num">06</span>
+                <a class="file-title" href="schemes/06-lena-fz.jpg" target="_blank" rel="noopener" title="06-lena-fz.jpg (1.06 МБ, JPG)">Лена FZ</a>
+              </div>
+              <div class="file-right">
+                <span class="file-size mono">1.06 МБ</span>
+                <button type="button" class="preview-btn" data-src="schemes/06-lena-fz.jpg" data-title="06. Лена FZ">[просмотр]</button>
+              </div>
+            </div>
+
+            <div class="file-row">
+              <div class="file-left">
+                <span class="file-num">07</span>
+                <a class="file-title" href="schemes/07-slavya-7dl.jpg" target="_blank" rel="noopener" title="07-slavya-7dl.jpg (1.43 МБ, JPG)">Славя 7ДЛ</a>
+              </div>
+              <div class="file-right">
+                <span class="file-size mono">1.43 МБ</span>
+                <button type="button" class="preview-btn" data-src="schemes/07-slavya-7dl.jpg" data-title="07. Славя 7ДЛ">[просмотр]</button>
+              </div>
+            </div>
+
+            <div class="file-row">
+              <div class="file-left">
+                <span class="file-num">08</span>
+                <a class="file-title" href="schemes/08-ulyana-7dl-loner-subroute.jpg" target="_blank" rel="noopener" title="08-ulyana-7dl-loner-subroute.jpg (957 КБ, JPG)">Ульяна 7ДЛ (подрут Одиночки)</a>
+              </div>
+              <div class="file-right">
+                <span class="file-size mono">957 КБ</span>
+                <button type="button" class="preview-btn" data-src="schemes/08-ulyana-7dl-loner-subroute.jpg" data-title="08. Ульяна 7ДЛ (подрут Одиночки)">[просмотр]</button>
+              </div>
+            </div>
+
+            <div class="file-row">
+              <div class="file-left">
+                <span class="file-num">09</span>
+                <a class="file-title" href="schemes/09-miku-7dl.jpg" target="_blank" rel="noopener" title="09-miku-7dl.jpg (1.02 МБ, JPG)">Мику 7ДЛ</a>
+              </div>
+              <div class="file-right">
+                <span class="file-size mono">1.02 МБ</span>
+                <button type="button" class="preview-btn" data-src="schemes/09-miku-7dl.jpg" data-title="09. Мику 7ДЛ">[просмотр]</button>
+              </div>
+            </div>
+
+            <div class="file-row">
+              <div class="file-left">
+                <span class="file-num">10</span>
+                <a class="file-title" href="schemes/10-olga-7dl-loner-subroute.jpg" target="_blank" rel="noopener" title="10-olga-7dl-loner-subroute.jpg (534 КБ, JPG)">Ольга 7ДЛ (подрут Одиночки)</a>
+              </div>
+              <div class="file-right">
+                <span class="file-size mono">534 КБ</span>
+                <button type="button" class="preview-btn" data-src="schemes/10-olga-7dl-loner-subroute.jpg" data-title="10. Ольга 7ДЛ (подрут Одиночки)">[просмотр]</button>
+              </div>
+            </div>
+
+            <div class="file-row">
+              <div class="file-left">
+                <span class="file-num">11</span>
+                <a class="file-title" href="schemes/11-slavya-classic.jpg" target="_blank" rel="noopener" title="11-slavya-classic.jpg (1.37 МБ, JPG)">Славя Классик</a>
+              </div>
+              <div class="file-right">
+                <span class="file-size mono">1.37 МБ</span>
+                <button type="button" class="preview-btn" data-src="schemes/11-slavya-classic.jpg" data-title="11. Славя Классик">[просмотр]</button>
+              </div>
+            </div>
+
+            <div class="file-row">
+              <div class="file-left">
+                <span class="file-num">12</span>
+                <a class="file-title" href="schemes/12-alisa-7dl.jpg" target="_blank" rel="noopener" title="12-alisa-7dl.jpg (1.58 МБ, JPG)">Алиса 7ДЛ</a>
+              </div>
+              <div class="file-right">
+                <span class="file-size mono">1.58 МБ</span>
+                <button type="button" class="preview-btn" data-src="schemes/12-alisa-7dl.jpg" data-title="12. Алиса 7ДЛ">[просмотр]</button>
+              </div>
+            </div>
+
+            <div class="file-row">
+              <div class="file-left">
+                <span class="file-num">13</span>
+                <a class="file-title" href="schemes/13-miku-dj.jpg" target="_blank" rel="noopener" title="13-miku-dj.jpg (882 КБ, JPG)">Мику DJ</a>
+              </div>
+              <div class="file-right">
+                <span class="file-size mono">882 КБ</span>
+                <button type="button" class="preview-btn" data-src="schemes/13-miku-dj.jpg" data-title="13. Мику DJ">[просмотр]</button>
+              </div>
+            </div>
+
+            <div class="file-row">
+              <div class="file-left">
+                <span class="file-num">14</span>
+                <a class="file-title" href="schemes/14-lena-7dl.jpg" target="_blank" rel="noopener" title="14-lena-7dl.jpg (975 КБ, JPG)">Лена 7ДЛ</a>
+              </div>
+              <div class="file-right">
+                <span class="file-size mono">975 КБ</span>
+                <button type="button" class="preview-btn" data-src="schemes/14-lena-7dl.jpg" data-title="14. Лена 7ДЛ">[просмотр]</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <a href="bl7dl-2x2forum-ru/bl7dl.2x2forum.ru/index.html">/2x2/</a> ·
+      <a href="7dneyleta-ru/7dneyleta.ru/index.html">/7dn/</a> ·
+      <a href="#wiki">/wiki/</a> ·
+      <a href="#schemes">/sch/</a> ·
+      <a href="https://bl7dl.github.io/player/" target="_blank" rel="noopener">/mus/</a>
+    </footer>
   </main>
+
+  <div id="scheme-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <span id="modal-title" class="modal-title">Просмотр схемы</span>
+        <div class="modal-controls">
+          <button type="button" id="modal-zoom" class="modal-btn">100%</button>
+          <a id="modal-raw" class="modal-btn" href="#" target="_blank" rel="noopener">Открыть оригинал ↗</a>
+          <button type="button" id="modal-close" class="modal-btn" aria-label="Закрыть просмотр">✕</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="modal-status" class="modal-status" hidden>Загрузка изображения…</div>
+        <img id="modal-img" class="modal-img" alt="">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var themeBtns = document.querySelectorAll('[data-set-theme]');
+
+      function applyTheme(theme) {
+        if (theme !== 'makaba' && theme !== 'night') theme = 'makaba';
+        root.setAttribute('data-theme', theme);
+        for (var i = 0; i < themeBtns.length; i++) {
+          var btn = themeBtns[i];
+          btn.classList.toggle('is-active', btn.getAttribute('data-set-theme') === theme);
+        }
+        try {
+          localStorage.setItem('bl7dl-theme', theme);
+        } catch (e) {}
+      }
+
+      applyTheme(root.getAttribute('data-theme') || 'makaba');
+
+      for (var i = 0; i < themeBtns.length; i++) {
+        themeBtns[i].addEventListener('click', function () {
+          applyTheme(this.getAttribute('data-set-theme'));
+        });
+      }
+
+      // Scheme category filter
+      var filterBtns = document.querySelectorAll('[data-filter]');
+      var schemeGroups = document.querySelectorAll('.schemes-group');
+
+      for (var j = 0; j < filterBtns.length; j++) {
+        filterBtns[j].addEventListener('click', function () {
+          var filter = this.getAttribute('data-filter');
+          for (var k = 0; k < filterBtns.length; k++) {
+            filterBtns[k].classList.toggle('is-active', filterBtns[k] === this);
+          }
+          for (var g = 0; g < schemeGroups.length; g++) {
+            var grp = schemeGroups[g];
+            var show = filter === 'all' || grp.getAttribute('data-group') === filter;
+            grp.classList.toggle('is-hidden', !show);
+          }
+        });
+      }
+
+      // On-demand scheme lightbox
+      var modal = document.getElementById('scheme-modal');
+      var modalTitle = document.getElementById('modal-title');
+      var modalImg = document.getElementById('modal-img');
+      var modalRaw = document.getElementById('modal-raw');
+      var modalZoom = document.getElementById('modal-zoom');
+      var modalClose = document.getElementById('modal-close');
+      var modalStatus = document.getElementById('modal-status');
+
+      function setZoom(full) {
+        modalImg.classList.toggle('is-full', full);
+        modalZoom.textContent = full ? 'По экрану' : '100%';
+      }
+
+      function openModal(src, title) {
+        modalTitle.textContent = title || 'Просмотр схемы';
+        modalRaw.setAttribute('href', src);
+        modalImg.alt = title || '';
+        setZoom(false);
+        modalStatus.hidden = false;
+        modalImg.hidden = true;
+        modalImg.src = src;
+        modal.hidden = false;
+        modalClose.focus();
+      }
+
+      function closeModal() {
+        modal.hidden = true;
+        modalImg.removeAttribute('src');
+        modalStatus.hidden = true;
+      }
+
+      modalImg.addEventListener('load', function () {
+        modalStatus.hidden = true;
+        modalImg.hidden = false;
+      });
+
+      modalImg.addEventListener('error', function () {
+        modalStatus.textContent = 'Не удалось загрузить изображение. Попробуйте открыть оригинал.';
+        modalStatus.hidden = false;
+      });
+
+      modalImg.addEventListener('click', function () {
+        setZoom(!modalImg.classList.contains('is-full'));
+      });
+
+      modalZoom.addEventListener('click', function () {
+        setZoom(!modalImg.classList.contains('is-full'));
+      });
+
+      modalClose.addEventListener('click', closeModal);
+
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) closeModal();
+      });
+
+      var previewBtns = document.querySelectorAll('.preview-btn');
+      for (var p = 0; p < previewBtns.length; p++) {
+        previewBtns[p].addEventListener('click', function () {
+          openModal(this.getAttribute('data-src'), this.getAttribute('data-title'));
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
