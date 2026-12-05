@@ -205,12 +205,6 @@
       line-height: 1.1;
     }
 
-    .masthead-sub {
-      margin: 4px auto 0;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
     /* OP-Post Grids */
     .posts-grid {
       display: grid;
@@ -376,11 +370,6 @@
       margin-bottom: 6px;
     }
 
-    .schemes-hint {
-      color: var(--muted);
-      font-size: 11px;
-    }
-
     .filter-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -448,6 +437,10 @@
     .file-row:hover {
       border-color: var(--border-strong);
       background: var(--badge-bg);
+    }
+
+    .file-row.is-hidden {
+      display: none;
     }
 
     .file-left {
@@ -688,7 +681,6 @@
         </svg>
         <h1>7 ДНЕЙ ЛЕТА</h1>
       </div>
-      <p class="masthead-sub">Архив по «7 дням лета» — старые форумы, пара статей, схемы и плеер. Только почитать.</p>
     </section>
 
     <section id="forums" class="posts-grid" aria-label="Архивы форумов">
@@ -731,7 +723,7 @@
         <div class="post-meta">
           <span class="post-board">/wiki/</span>
           <span class="post-subject">Вики</span>
-          <span class="post-date">пока 2 статьи</span>
+          <span class="post-date">в разработке</span>
           <span class="post-no">№3</span>
         </div>
         <div class="post-body">
@@ -752,7 +744,7 @@
         <div class="post-meta">
           <span class="post-board">/mus/</span>
           <span class="post-subject">Плеер</span>
-          <span class="post-date">соседний репо · 292 трека</span>
+          <span class="post-date">292 трека</span>
           <span class="post-no">№4</span>
         </div>
         <div class="post-body">
@@ -768,23 +760,27 @@
       <div class="post-meta">
         <span class="post-board">/sch/</span>
         <span class="post-subject">Схемы прохождения</span>
-        <span class="post-date">14 картинок</span>
         <span class="post-no">№5</span>
       </div>
       <div class="post-body">
         <div class="schemes-controls">
           <div class="filter-tabs" role="group" aria-label="Фильтр схем">
             <button type="button" class="filter-btn is-active" data-filter="all">Все (14)</button>
-            <button type="button" class="filter-btn" data-filter="common">Общий (3)</button>
-            <button type="button" class="filter-btn" data-filter="routes">Руты (11)</button>
+            <button type="button" class="filter-btn" data-filter="common">Коммон (3)</button>
+            <button type="button" class="filter-btn" data-filter="alisa">Алиса (2)</button>
+            <button type="button" class="filter-btn" data-filter="lena">Лена (2)</button>
+            <button type="button" class="filter-btn" data-filter="slavya">Славя (2)</button>
+            <button type="button" class="filter-btn" data-filter="miku">Мику (2)</button>
+            <button type="button" class="filter-btn" data-filter="ulyana">Ульяна (1)</button>
+            <button type="button" class="filter-btn" data-filter="olga">Ольга (1)</button>
+            <button type="button" class="filter-btn" data-filter="loner">Одиночка (1)</button>
           </div>
-          <span class="schemes-hint">Клик по названию откроет оригинал, [просмотр] — прямо тут.</span>
         </div>
 
         <div id="schemes-common" class="schemes-group" data-group="common">
           <h3 class="schemes-group-title">Общий рут (дни 1–3)</h3>
           <div class="schemes-grid">
-            <div class="file-row">
+            <div class="file-row" data-tag="common">
               <div class="file-left">
                 <span class="file-num">01</span>
                 <a class="file-title" href="schemes/01-common-route-day-1.png" target="_blank" rel="noopener" title="01-common-route-day-1.png (1.13 МБ, PNG)">Общий рут — День 1</a>
@@ -795,7 +791,7 @@
               </div>
             </div>
 
-            <div class="file-row">
+            <div class="file-row" data-tag="common">
               <div class="file-left">
                 <span class="file-num">02</span>
                 <a class="file-title" href="schemes/02-common-route-day-2.png" target="_blank" rel="noopener" title="02-common-route-day-2.png (3.62 МБ, PNG)">Общий рут — День 2</a>
@@ -806,7 +802,7 @@
               </div>
             </div>
 
-            <div class="file-row">
+            <div class="file-row" data-tag="common">
               <div class="file-left">
                 <span class="file-num">03</span>
                 <a class="file-title" href="schemes/03-common-route-day-3.png" target="_blank" rel="noopener" title="03-common-route-day-3.png (4.56 МБ, PNG)">Общий рут — День 3</a>
@@ -822,7 +818,7 @@
         <div id="schemes-routes" class="schemes-group" data-group="routes">
           <h3 class="schemes-group-title">Руты и подруты</h3>
           <div class="schemes-grid">
-            <div class="file-row">
+            <div class="file-row" data-tag="loner">
               <div class="file-left">
                 <span class="file-num">04</span>
                 <a class="file-title" href="schemes/04-loner.jpg" target="_blank" rel="noopener" title="04-loner.jpg (1.55 МБ, JPG)">Одиночка</a>
@@ -833,7 +829,7 @@
               </div>
             </div>
 
-            <div class="file-row">
+            <div class="file-row" data-tag="alisa">
               <div class="file-left">
                 <span class="file-num">05</span>
                 <a class="file-title" href="schemes/05-alisa-dj.jpg" target="_blank" rel="noopener" title="05-alisa-dj.jpg (689 КБ, JPG)">Алиса DJ</a>
@@ -844,7 +840,7 @@
               </div>
             </div>
 
-            <div class="file-row">
+            <div class="file-row" data-tag="lena">
               <div class="file-left">
                 <span class="file-num">06</span>
                 <a class="file-title" href="schemes/06-lena-fz.jpg" target="_blank" rel="noopener" title="06-lena-fz.jpg (1.06 МБ, JPG)">Лена FZ</a>
@@ -855,7 +851,7 @@
               </div>
             </div>
 
-            <div class="file-row">
+            <div class="file-row" data-tag="slavya">
               <div class="file-left">
                 <span class="file-num">07</span>
                 <a class="file-title" href="schemes/07-slavya-7dl.jpg" target="_blank" rel="noopener" title="07-slavya-7dl.jpg (1.43 МБ, JPG)">Славя 7ДЛ</a>
@@ -866,7 +862,7 @@
               </div>
             </div>
 
-            <div class="file-row">
+            <div class="file-row" data-tag="ulyana">
               <div class="file-left">
                 <span class="file-num">08</span>
                 <a class="file-title" href="schemes/08-ulyana-7dl-loner-subroute.jpg" target="_blank" rel="noopener" title="08-ulyana-7dl-loner-subroute.jpg (957 КБ, JPG)">Ульяна 7ДЛ (подрут Одиночки)</a>
@@ -877,7 +873,7 @@
               </div>
             </div>
 
-            <div class="file-row">
+            <div class="file-row" data-tag="miku">
               <div class="file-left">
                 <span class="file-num">09</span>
                 <a class="file-title" href="schemes/09-miku-7dl.jpg" target="_blank" rel="noopener" title="09-miku-7dl.jpg (1.02 МБ, JPG)">Мику 7ДЛ</a>
@@ -888,7 +884,7 @@
               </div>
             </div>
 
-            <div class="file-row">
+            <div class="file-row" data-tag="olga">
               <div class="file-left">
                 <span class="file-num">10</span>
                 <a class="file-title" href="schemes/10-olga-7dl-loner-subroute.jpg" target="_blank" rel="noopener" title="10-olga-7dl-loner-subroute.jpg (534 КБ, JPG)">Ольга 7ДЛ (подрут Одиночки)</a>
@@ -899,7 +895,7 @@
               </div>
             </div>
 
-            <div class="file-row">
+            <div class="file-row" data-tag="slavya">
               <div class="file-left">
                 <span class="file-num">11</span>
                 <a class="file-title" href="schemes/11-slavya-classic.jpg" target="_blank" rel="noopener" title="11-slavya-classic.jpg (1.37 МБ, JPG)">Славя Классик</a>
@@ -910,7 +906,7 @@
               </div>
             </div>
 
-            <div class="file-row">
+            <div class="file-row" data-tag="alisa">
               <div class="file-left">
                 <span class="file-num">12</span>
                 <a class="file-title" href="schemes/12-alisa-7dl.jpg" target="_blank" rel="noopener" title="12-alisa-7dl.jpg (1.58 МБ, JPG)">Алиса 7ДЛ</a>
@@ -921,7 +917,7 @@
               </div>
             </div>
 
-            <div class="file-row">
+            <div class="file-row" data-tag="miku">
               <div class="file-left">
                 <span class="file-num">13</span>
                 <a class="file-title" href="schemes/13-miku-dj.jpg" target="_blank" rel="noopener" title="13-miku-dj.jpg (882 КБ, JPG)">Мику DJ</a>
@@ -932,7 +928,7 @@
               </div>
             </div>
 
-            <div class="file-row">
+            <div class="file-row" data-tag="lena">
               <div class="file-left">
                 <span class="file-num">14</span>
                 <a class="file-title" href="schemes/14-lena-7dl.jpg" target="_blank" rel="noopener" title="14-lena-7dl.jpg (975 КБ, JPG)">Лена 7ДЛ</a>
@@ -998,9 +994,10 @@
         });
       }
 
-      // Scheme category filter
+      // Scheme category & character filter
       var filterBtns = document.querySelectorAll('[data-filter]');
       var schemeGroups = document.querySelectorAll('.schemes-group');
+      var schemeRows = document.querySelectorAll('.file-row[data-tag]');
 
       for (var j = 0; j < filterBtns.length; j++) {
         filterBtns[j].addEventListener('click', function () {
@@ -1008,10 +1005,15 @@
           for (var k = 0; k < filterBtns.length; k++) {
             filterBtns[k].classList.toggle('is-active', filterBtns[k] === this);
           }
+          for (var r = 0; r < schemeRows.length; r++) {
+            var row = schemeRows[r];
+            var match = filter === 'all' || row.getAttribute('data-tag') === filter;
+            row.classList.toggle('is-hidden', !match);
+          }
           for (var g = 0; g < schemeGroups.length; g++) {
             var grp = schemeGroups[g];
-            var show = filter === 'all' || grp.getAttribute('data-group') === filter;
-            grp.classList.toggle('is-hidden', !show);
+            var visibleRows = grp.querySelectorAll('.file-row:not(.is-hidden)').length;
+            grp.classList.toggle('is-hidden', visibleRows === 0);
           }
         });
       }
